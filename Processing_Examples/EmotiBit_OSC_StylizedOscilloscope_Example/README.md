@@ -21,7 +21,7 @@ Processing Script to read EmotiBit data from an OSC stream and visualize the dat
   
 
 # Instructions
-- Install dependencies (see: "Adding Libraries, Tools, and Modes" section in: https://processing.org/environment/#adding-libraries-tools-and-modes)
+- Install dependencies [Adding Libraries, Tools, and Modes](https://processing.org/environment/#adding-libraries-tools-and-modes)
 - Download `EmotiBit_OSC_StylizedOscilloscope_EDA`, `EmotiBit_OSC_StylizedOscilloscope_PPG_and_Heartbeat`, and/or `EmotiBit_OSC_StylizedOscilloscope_Example.pde` above!
 - Optionally adjust the display variables in the Processing Script to change how the signal is viewed
 - Run [EmotiBit Oscilloscope](https://github.com/EmotiBit/EmotiBit_Docs/blob/master/EmotiBitOscilloscope_reference_manual.md) 
