@@ -22,12 +22,9 @@ Processing Script to read EmotiBit data from an OSC stream and visualize the dat
 
 # Instructions
 - Install dependencies (see: "Adding Libraries, Tools, and Modes" section in: https://processing.org/environment/#adding-libraries-tools-and-modes)
-- Download `EmotiBit_OSC_StylizedOscilloscope_Example.pde`, `EmotiBit_OSC_StylizedOscilloscope_EDA`, and/or `EmotiBit_OSC_StylizedOscilloscope_PPG_and_Heartbeat` above!
-- Optionally adjust the Display variables to change how the signal is viewed
-
-# Working with live EmotiBit data
+- Download `EmotiBit_OSC_StylizedOscilloscope_EDA`, `EmotiBit_OSC_StylizedOscilloscope_PPG_and_Heartbeat`, and/or `EmotiBit_OSC_StylizedOscilloscope_Example.pde` above!
+- Optionally adjust the display variables in the Processing Script to change how the signal is viewed
 - Run [EmotiBit Oscilloscope](https://github.com/EmotiBit/EmotiBit_Docs/blob/master/EmotiBitOscilloscope_reference_manual.md) 
 - Select `OSC` from the `Output List` dropdown on the right side once data is streaming
-- Run one of the three Processing scripts provided: 
-- Change the `dataStream` variable in the Processing Script to visualize different signals. Look in `EmotiBit Oscilloscope/data/oscOutputSettings.xml` for default EmotiBit OSC port and addresses. 
-- Change the code to turn biometrics into new forms of self-expression or digital drugs in the metaverse! Biometrics without borders!
+- Open the downloaded Processing Script and Run it!
+- If using Change the `dataStream` variable in the Processing Script to visualize different signals. Look in `EmotiBit Oscilloscope/data/oscOutputSettings.xml` for default EmotiBit OSC port and addresses. 
