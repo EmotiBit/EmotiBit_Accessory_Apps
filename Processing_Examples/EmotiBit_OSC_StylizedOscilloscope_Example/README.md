@@ -11,20 +11,22 @@ Processing Script to read EmotiBit data from an OSC stream and visualize the dat
 3) The base [Stylized Oscilloscope](https://github.com/EmotiBit/EmotiBit_Accessory_Apps/blob/feature/fullscreen-and-window-scaling-Processing-Script/Processing_Examples/EmotiBit_OSC_StylizedOscilloscope_Example/EmotiBit_OSC_Stylized_Oscilloscope.pde) allows streaming of any EmotiBit datastream by changing the dataStream variable. The display settings can be changed by changing the values of the display variables in the script. 
 <img src="./assets/Stylized EmotiBit Oscilloscope PPG_IR.gif">
 
-# Dependencies
+# Instructions
+  
+- Install [Processing](https://processing.org/download) if not already installed 
+- Install dependencies [Adding Libraries, Tools, and Modes](https://processing.org/environment/#adding-libraries-tools-and-modes)
+
+## Dependencies
 - Processing libraries
   - `oscP5`
   - To download the oscP5 Process library, in the Processing application go to New Sketch > Tools > Manage Tools > Libraries
   - Then, Type "oscP5" in the "Filter" box and install the oscP5 library by Andreas Schlegel.
 
   <img src= "./assets/Downloading oscP5.gif" width = "50%">
-  
 
-# Instructions
-- Install dependencies [Adding Libraries, Tools, and Modes](https://processing.org/environment/#adding-libraries-tools-and-modes)
-- Download `EmotiBit_OSC_StylizedOscilloscope_EDA`, `EmotiBit_OSC_StylizedOscilloscope_PPG_and_Heartbeat`, and/or `EmotiBit_OSC_StylizedOscilloscope_Example.pde` above!
+- Download [EmotiBit_OSC_StylizedOscilloscope_EDA.pde](https://github.com/EmotiBit/EmotiBit_Accessory_Apps/blob/feature/fullscreen-and-window-scaling-Processing-Script/Processing_Examples/EmotiBit_OSC_StylizedOscilloscope_Example/EmotiBit_OSC_Stylized_Oscilloscope_EDA.pde), [EmotiBit_OSC_StylizedOscilloscope_PPG_and_Heartbeat.pde](https://github.com/EmotiBit/EmotiBit_Accessory_Apps/blob/feature/fullscreen-and-window-scaling-Processing-Script/Processing_Examples/EmotiBit_OSC_StylizedOscilloscope_Example/EmotiBit_OSC_Stylized_Oscilloscope_PPG_and_Heartbeat.pde), and/or [EmotiBit_OSC_StylizedOscilloscope.pde](https://github.com/EmotiBit/EmotiBit_Accessory_Apps/blob/feature/fullscreen-and-window-scaling-Processing-Script/Processing_Examples/EmotiBit_OSC_StylizedOscilloscope_Example/EmotiBit_OSC_Stylized_Oscilloscope.pde) above!
 - Optionally adjust the display variables in the Processing Script to change how the signal is viewed
 - Run [EmotiBit Oscilloscope](https://github.com/EmotiBit/EmotiBit_Docs/blob/master/EmotiBitOscilloscope_reference_manual.md) 
 - Select `OSC` from the `Output List` dropdown on the right side once data is streaming
 - Open the downloaded Processing Script and Run it!
-- If using Change the `dataStream` variable in the Processing Script to visualize different signals. Look in `EmotiBit Oscilloscope/data/oscOutputSettings.xml` for default EmotiBit OSC port and addresses. 
+- If using the [EmotiBit_OSC_StylizedOscilloscope_Example.pde](https://github.com/EmotiBit/EmotiBit_Accessory_Apps/blob/feature/fullscreen-and-window-scaling-Processing-Script/Processing_Examples/EmotiBit_OSC_StylizedOscilloscope_Example/EmotiBit_OSC_Stylized_Oscilloscope.pde) Change the `dataStream` variable in the Processing Script to visualize different signals. Look in `EmotiBit Oscilloscope/data/oscOutputSettings.xml` for default EmotiBit OSC port and addresses. 
