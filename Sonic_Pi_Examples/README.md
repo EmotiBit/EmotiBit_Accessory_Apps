@@ -18,7 +18,8 @@ EmotiBeats extracts another derivative biometric data stream known as beat inter
 
 * **Files to Edit**
 
-1. <details><summary> inputSettings.xml </summary>
+<details><summary> inputSettings.xml </summary>
+
 ``` diff
 <patch>
 			<input>SF</input>
@@ -37,7 +38,8 @@ EmotiBeats extracts another derivative biometric data stream known as beat inter
 ```
 </details>
 
-2. <details><summary> ofxOscilloscopeSettings.xml </summary>
+<details><summary> ofxOscilloscopeSettings.xml </summary>
+
 ``` diff    
 <scope>
         <samplingFrequency>15.000000000</samplingFrequency>
@@ -75,7 +77,8 @@ EmotiBeats extracts another derivative biometric data stream known as beat inter
 ```
 </details>
 
-3. <details><summary> oscOutputSettings.xml </summary>
+<details><summary> oscOutputSettings.xml </summary>
+
 ``` diff
 <patchcords>
 		<patch>
