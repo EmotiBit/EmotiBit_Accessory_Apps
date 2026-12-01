@@ -12,7 +12,8 @@ The following steps involve modifying some of the base files from the EmotiBit s
 ## Setting up the EmotiBit Files
 EmotiBeats extracts another derivative biometric data stream known as beat intervals, not included in the initial software bundle. A small and easy amount of file editing is required to view this data stream. Please follow the steps below:
 
-> [!NOTE] 3 files need to be added to: on Windows, this is accomplished by going to Notepad > Options > Run as Administrator > Yes
+> [!NOTE] 
+> 3 files need to be added to: on Windows, this is accomplished by going to Notepad > Options > Run as Administrator > Yes
 1. Toggle the dropdown to view “All Files”
 2. Open the following in Notepad by going to EmotiBit > EmotiBit Oscilloscope > data and make the following edits, make sure to save after each edit by going to File > Save
 
@@ -122,9 +123,9 @@ EmotiBeats extracts another derivative biometric data stream known as beat inter
 1. Please download the appropriate version of [Sonic Pi] (https://sonic-pi.net/index.html#get-sonic-pi) for your operating system.
 
 > [!NOTE]
-> **This software will not operate on the web version**
+> This software will not operate on the web version
 >
-> **This was developed on ver 5.0.0 of Sonic Pi**
+> This was developed on ver 5.0.0 of Sonic Pi
 
 2. In the `Prefs` tab on the rightmost side of the software, go to `IO` and ensure `Allow incoming OSC` is ticked
 3. Ensure the `Incoming OSC Port` is `4560`. If not `4560`, change the port number in [`oscOutputSettings.xml`](#setting-up-the-emotibit-files) to match.
@@ -138,7 +139,7 @@ EmotiBeats extracts another derivative biometric data stream known as beat inter
 | <img src="./assets/EmotiBit Upright.jpeg"> | <img src="./assets/EmotiBit Upside Down.jpeg"> |
 
     Proper EmotiBit Orientation on Finger
-    <img src="./assets/EmotiBit on Finger.jpeg">
+    <img src="./assets/EmotiBit%20on%20Finger.jpeg">
 
 8. Run the Sonic Pi set by clicking the "run" button on the top left corner of the screen and listen to your biometric data!
 
