@@ -1,0 +1,200 @@
+#Project: EmotiBeats
+
+#--------- Data Processing Functions ---------#
+# Allows reading of EmotiBit Signals into Sonic Pi through OSC
+define :readEmotiBitSignal do |dataStream|      # Assumes user inputs EmotiBit TypeTags
+  use_real_time
+  dataStream = sync "/osc*/EmotiBit/0/" + dataStream
+  output = Float(dataStream.first)              # Data is usually sent as arrays, only sends the first value
+  return output
+end
+
+# Calculates the average of windowSize amount of values in arr
+define :movingPointAverage do |arr, windowSize|
+  total = 0
+  i = 0
+  if (arr.length >= windowSize)
+    windowSize.times do
+      total = total + arr[i]
+      i = i + 1
+    end
+    avg = total/windowSize
+    arr.delete_at(0)
+  else
+    arr.length.times do
+      total = total + arr[i]
+      i = i + 1
+    end
+    avg = total/(arr.length + 1)
+  end
+  return avg
+end
+#---------- End of Data Processing Functions ----------#
+
+
+#----------Music Generation---------#
+
+# Lines 38 to 51 set the beat interval length for to determine how long the heart beat sound will be - Initialization, no music will play until 10 heartbeat intervals within 1000ms are read.
+bi = Array.new
+set :avgBILength, 0
+i = 0
+while bi.length < 10
+  bi.append(readEmotiBitSignal("BI"))
+  if (bi[-1] > 1000)
+    bi.pop
+  end
+  i += 1
+end
+
+set :initializing, false # Stops the clock
+set :avgBILength, bi.sum/bi.length #ms
+set :current_bpm, 60
+
+# Controls tempo of the song
+hr = Array.new
+live_loop :HR_controller do
+  hr.append(readEmotiBitSignal("HR")) # Read HR data from EmotiBit
+  puts get(:current_bpm)
+  # Once 20 beat intervals are recorded, the tempo switches
+  if hr.length >= 20
+    # Calculate the average tempo
+    newTempo = hr.sum / hr.length
+    
+    # Update the global BPM variable and apply it globally
+    newTempo = newTempo.round * 1.5
+    set :current_bpm, newTempo
+    
+    # Clear array to start collecting the next 20 beats
+    hr.clear
+  end
+end
+
+# 0.3 seconds (300 ms) between Lubb and Dubb
+lubb_dubb_seconds = 0.3
+# BI_controller produces a constant lubb-dubb sound - 1 lubb dubb in the music is 2 lubb dubbs in real life
+live_loop :BI_controller do
+  # Keep your dynamic BPM synced with the rest of your Sonic Pi loops
+  use_bpm get(:current_bpm)
+  
+  # Convert EmotiBit BI from milliseconds to seconds (fallback to 1.0s if nil)
+  total_beat_seconds = ((get(:avgBILength) || 1000.0) / 1000.0)
+  
+  # Keep the lubb-dubb gap from exceeding 40% of the total beat at fast heart rates
+  systole_seconds = [lubb_dubb_seconds, total_beat_seconds * 0.4].min
+  diastole_seconds = total_beat_seconds - systole_seconds
+  
+  with_fx :lpf, cutoff: 75 do
+    # First sound ("Lubb") - rt() converts real seconds into current BPM beats
+    sample :bd_klub, amp: 0.3, rate: 0.9, pan: -1
+    sleep rt(systole_seconds)
+    
+    # Second sound ("Dubb")
+    sample :bd_boom, amp: 0.15, rate: 0.85, pan: 1
+    sleep rt(diastole_seconds)
+  end
+end
+
+#EDA Controller produces growl synth sounds with amplitude based on scrAmp and attack and release based on scrRis
+live_loop :EDA_controller do
+  scrAmp = readEmotiBitSignal("SCR:AMP")  # Amplitude controlled by SCR:AMP
+  scrRis = readEmotiBitSignal("SCR:RIS")  # Attack and Release of note controlled by SCR:RIS
+  
+  if (scrAmp > 0.0)
+    scrAmp = scrAmp * 2.5
+    
+    # Limits the total amplitude to be 1
+    if (scrAmp > 0.3) # Sound with amplitude of 0.5 is played if SCR spike is really big
+      scrAmp = 0.3
+    elsif (scrAmp < 0.05) # Sound with amplitude of 0.1 is played if SCR spike is really small
+      scrAmp = 0.05
+    end
+    
+    scrRis = (((scrRis * 25.0)/2.0) + 3.0)
+    # Limits the total attack and release to 6 seconds each
+    if (scrRis > 6) # If the rise time is too large, limits attack and release to 6 seconds each
+      scrRis = 6
+    elsif (scrRis < 0.5) # If the rise time is too small, limits attack and release to 0.5 seconds each
+      scrRis = 0.5
+    end
+    
+    use_synth :growl
+    play choose(scale(76, :major, num_octaves: 3)), amp: scrAmp, attack: bt(scrRis), release: bt(scrRis)
+  end
+end
+
+
+windowSize = 10
+
+#Raw acceleration data streams
+accX = Array.new
+accZ = Array.new
+accY = Array.new
+#Filtered acceleration data streams
+accX_F = Array.new
+accY_F = Array.new
+accX_F = Array.new
+
+#Figures out what orientation the EmotiBit is in to handle tilt calculations later - works with EmotiBit starting rotations that are face down
+accXSign = readEmotiBitSignal("ACC:X") <=> 0
+accYSign = readEmotiBitSignal("ACC:Y") <=> 0
+accZSign = readEmotiBitSignal("ACC:Z") <=> 0
+
+acc_amp = 0.0
+
+#acc_controller produces a harmonious drone using the hollow synt - the amplitude of the sound changes as the user rotates their RIGHT hand
+with_fx :reverb, room: 0.85, mix: 0.6 do
+  
+  synthPPG_IR = synth :hollow, note: :c3, release: 999999, amp: 0.0, amp_slide: 0.1
+  synthHarmony = synth :hollow, note: :g3, release: 999999, amp: 0.0, amp_slide: 0.8
+  synthRelax = synth :hollow, note: :b3, release: 999999, amp: 0.0, amp_slide: 1.2, pan: 0.3
+  
+  live_loop :acc_controller do
+    # Collect Values from EmotiBit
+    accX.append(readEmotiBitSignal("ACC:X"))
+    accZ.append(readEmotiBitSignal("ACC:Z"))
+    accY.append(readEmotiBitSignal("ACC:Y"))
+    # Low Pass Filter on all values to remove effect of rapid movements
+    accX_F = movingPointAverage(accX, windowSize)
+    accY_F = movingPointAverage(accY, windowSize)
+    accZ_F = movingPointAverage(accZ, windowSize)
+    
+    # Calculates angle based on initial orientation of EmotiBit IN DEGREES
+    angleXZ = Math.atan2(accZ_F, accX_F) * (180.0/Math::PI)
+    
+    if (accYSign > 0) # Upside down
+      angleXZ = (-angleXZ - 90.0) % 360.0
+    elsif (accYSign < 0) # Rightside up
+      angleXZ = (angleXZ + 90.0) % 360.0
+    else
+      acc_amp = 0.5
+    end
+    
+    # Put a hard limit on the amplitude (caps acc_amp at 270 / 720.0 = 0.375)
+    if (angleXZ >= 270 && angleXZ <= 315)
+      angleXZ = 270
+    elsif (angleXZ >= 315 && angleXZ <= 360)
+      angleXZ = 0
+    end
+    puts accYSign
+    acc_amp = (angleXZ/360.0).round(3)
+    
+    # Control main synth amplitude directly
+    control synthPPG_IR, amp: acc_amp
+    
+    # Fade second synth in above 0.1
+    if (acc_amp > 0.1)
+      control synthHarmony, amp: acc_amp * 0.8
+    else
+      control synthHarmony, amp: 0.0
+    end
+    
+    # Fade third relaxing synth in at or above 02
+    if (acc_amp >= 0.2)
+      control synthRelax, amp: acc_amp * 0.65
+    else
+      control synthRelax, amp: 0.0
+    end
+    
+    sleep 0.1
+  end
+end
