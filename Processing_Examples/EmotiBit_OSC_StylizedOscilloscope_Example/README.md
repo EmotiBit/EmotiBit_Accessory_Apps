@@ -28,4 +28,4 @@ Three Processing Scripts to read EmotiBit data from an OSC stream and visualize 
 > [!TIP]
 > If using the [EmotiBit_OSC_StylizedOscilloscope_Example.pde](https://github.com/EmotiBit/EmotiBit_Accessory_Apps/blob/feature/fullscreen-and-window-scaling-Processing-Script/Processing_Examples/EmotiBit_OSC_StylizedOscilloscope_Example/EmotiBit_OSC_Stylized_Oscilloscope.pde), feel free to change the String passed to the `dataStream` variable in the Processing Script to visualize different signals. The following can be inputted: `"PPG:RED"`, `"PPG:IR"`, `"PPG:GRN"`, `"EDA"`, `"ACC:X"`, `"ACC:Y"`, `"ACC:Z"`, `"GYRO:X"`, `"GYRO:Y"`, `"GYRO:Z"`, `"MAG:X"`, `"MAG:Y"`, `"MAG:Z"`, `"THERM"`
 >
-> The script can't run the following type tags as data streams: `"SCR:AMP"`, `"SCR:FREQ"`, `"HR"`, `"TEMP1"` due to their derivative biometric nature. You can still read the data streams over OSC and turn them into visuals.
+> The script can't run the following type tags as data streams: `"SCR:AMP"`, `"SCR:FREQ"`, `"SCR:RIS"`, `"HR"`, `"TEMP1"` due to their derivative biometric nature. You can still read the data streams over OSC and turn them into visuals.
