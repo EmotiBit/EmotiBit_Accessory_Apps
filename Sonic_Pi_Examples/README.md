@@ -16,9 +16,9 @@ EmotiBeats extracts another derivative biometric data stream known as beat inter
 1. Toggle the dropdown to view “All Files”
 2. Open the following in Notepad by going to EmotiBit > EmotiBit Oscilloscope > data and make the following edits, make sure to save after each edit by going to File > Save
 
-* **Files to Edit** *
+* **Files to Edit**
 
-1) <details><summary> inputSettings.xml </summary>
+1. <details><summary> inputSettings.xml </summary>
 ``` diff
 <patch>
 			<input>SF</input>
@@ -37,7 +37,7 @@ EmotiBeats extracts another derivative biometric data stream known as beat inter
 ```
 </details>
 
-2) <details><summary> ofxOscilloscopeSettings.xml </summary>
+2. <details><summary> ofxOscilloscopeSettings.xml </summary>
 ``` diff    
 <scope>
         <samplingFrequency>15.000000000</samplingFrequency>
@@ -75,7 +75,7 @@ EmotiBeats extracts another derivative biometric data stream known as beat inter
 ```
 </details>
 
-3) <details><summary> oscOutputSettings.xml </summary>
+3. <details><summary> oscOutputSettings.xml </summary>
 ``` diff
 <patchcords>
 		<patch>
