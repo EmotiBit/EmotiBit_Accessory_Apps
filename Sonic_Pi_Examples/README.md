@@ -17,6 +17,8 @@ EmotiBeats extracts another derivative biometric data stream known as beat inter
 2. Open the following in Notepad by going to EmotiBit > EmotiBit Oscilloscope > data and make the following edits, make sure to save after each edit by going to File > Save
 
 * **Files to Edit**
+> [!TIP]
+> Find the following code from the respective files in your Notepad and add/edit the lines that are highlighted green. 
 
 <details><summary> inputSettings.xml </summary>
 
@@ -80,27 +82,39 @@ EmotiBeats extracts another derivative biometric data stream known as beat inter
 <details><summary> oscOutputSettings.xml </summary>
 
 ``` diff
-<patchcords>
-		<patch>
-			<input>PR</input>
-			<output>/EmotiBit/0/PPG:RED</output>
-		</patch>		
-		<patch>
-			<input>PI</input>
-			<output>/EmotiBit/0/PPG:IR</output>
-		</patch>	
-		<patch>
-			<input>PG</input>
-			<output>/EmotiBit/0/PPG:GRN</output>
-		</patch>
-		<patch>
-			<input>HR</input>
-			<output>/EmotiBit/0/HR</output>
-		</patch>
-+		<patch>
-+    			<input>BI</input>
-+    			<output>/EmotiBit/0/BI</output>
-+		</patch>
+<patchboard>
+	<settings>
+		<input>
+			<type>EmotiBit</type>
+		</input>
+		<output>
+			<type>OSC</type>
+			<ipAddress>localhost</ipAddress>
++			<port>4560</port>
+		</output>
+	</settings>
+...
+    <patchcords>
+            <patch>
+                <input>PR</input>
+                <output>/EmotiBit/0/PPG:RED</output>
+            </patch>		
+            <patch>
+                <input>PI</input>
+                <output>/EmotiBit/0/PPG:IR</output>
+            </patch>	
+            <patch>
+                <input>PG</input>
+                <output>/EmotiBit/0/PPG:GRN</output>
+            </patch>
+            <patch>
+                <input>HR</input>
+                <output>/EmotiBit/0/HR</output>
+            </patch>
++		    <patch>
++    			    <input>BI</input>
++    			    <output>/EmotiBit/0/BI</output>
++		    </patch>
 ```
 </details>
 
@@ -109,10 +123,27 @@ EmotiBeats extracts another derivative biometric data stream known as beat inter
 
 > [!NOTE]
 > **This software will not operate on the web version**
+>
 > **This was developed on ver 5.0.0 of Sonic Pi**
-2. In the Prefs tab on the rightmost side of the software, ensure “Allow incoming OSC” is ticked
-3. Download [EmotiBeats.sonicpi](EmotiBit/EmotiBit_Accessory_Apps/Sonic_Pi_Examples/EmotiBeats.sonicpi) and open it in Sonic Pi
 
+2. In the `Prefs` tab on the rightmost side of the software, go to `IO` and ensure `Allow incoming OSC` is ticked
+3. Ensure the `Incoming OSC Port` is `4560`. If not `4560`, change the port number in [`oscOutputSettings.xml`](#setting-up-the-emotibit-files) to match.
+4. Download [EmotiBeats.sonicpi](https://github.com/EmotiBit/EmotiBit_Accessory_Apps/blob/EmotiBeats/Sonic_Pi_Examples/EmotiBeats.sonicpi) and open it in Sonic Pi by going to > Live > Load Set 
+5. Run [EmotiBit Oscilloscope](https://github.com/EmotiBit/EmotiBit_Docs/blob/master/EmotiBitOscilloscope_reference_manual.md) 
+6. Tick `OSC` from the `Output List` dropdown on the right side once data is streaming
+7. The biometric soundscape will only sound once the EmotiBit is on. Orient the EmotiBit in one of the 2 orientations below before putting it on the index finger of your right hand such that the electrodes are touching the pads of your index finger.
+
+| Upright | Upside Down | 
+| :---: | :---: |
+| <img src="./assets/EmotiBit Upright.jpeg"> | <img src="./assets/EmotiBit Upside Down.jpeg"> |
+
+    Proper EmotiBit Orientation on Finger
+    <img src="./assets/EmotiBit on Finger.jpeg" width="50%"/>
+
+8. Run the Sonic Pi set by clicking the "run" button on the top left corner of the screen and listen to your biometric data!
+
+> [!WARNING]
+> If the music gets too loud, press the "stop" button beside the "run" button.
 
 To learn more about the EmotiBit and Sonic-Pi visit:
 - [EmotiBit](https://github.com/EmotiBit/EmotiBit_Docs/blob/master/Getting_Started.md)
