@@ -2,7 +2,7 @@
 Processing Script to read EmotiBit data from an OSC stream and visualize the data on-screen in a stylized and digital shifting window oscilloscope. Three Processing scripts are provided: 
 
 | Script | Description | Preview |
-| :--- | :--- | :--- |
+| :---: | :---: | :---: |
 | [EDA](https://github.com/EmotiBit/EmotiBit_Accessory_Apps/blob/feature/fullscreen-and-window-scaling-Processing-Script/Processing_Examples/EmotiBit_OSC_StylizedOscilloscope_Example/EmotiBit_OSC_StylizedOscilloscope_EDA) | Streams EDA data from the EmotiBit and flashes a lightning bolt whenever EDA spikes. | <img src="./assets/Stylized EDA Oscilloscope.gif" width = "75%"> |
 | [PPG](https://github.com/EmotiBit/EmotiBit_Accessory_Apps/blob/feature/fullscreen-and-window-scaling-Processing-Script/Processing_Examples/EmotiBit_OSC_StylizedOscilloscope_Example/EmotiBit_OSC_StylizedOscilloscope_PPG_and_Heartbeat) | Streams PPG:IR data from the EmotiBit and displays a beating heart based off the user's PPG:IR data. | <img src="./assets/Stylized PPG Oscilloscope.gif" width = "75%"> |
 | [Stylized Oscilloscope](https://github.com/EmotiBit/EmotiBit_Accessory_Apps/blob/feature/fullscreen-and-window-scaling-Processing-Script/Processing_Examples/EmotiBit_OSC_StylizedOscilloscope_Example/EmotiBit_OSC_StylizedOscilloscope) | Base script that allows streaming of any EmotiBit datastream by changing the `dataStream` variable. Display settings can be adjusted via variables in the script. | <img src="./assets/Stylized EmotiBit Oscilloscope PPG_IR.gif" width = "75%"> |
