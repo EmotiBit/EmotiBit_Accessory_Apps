@@ -129,7 +129,7 @@ EmotiBeats extracts a derivative biometric data stream known as beat intervals, 
 
 2. In the `Prefs` tab on the rightmost side of the software, go to `IO` and ensure `Allow incoming OSC` is ticked
 3. Ensure the `Incoming OSC Port` is `4560`. If not `4560`, change the port number in [`oscOutputSettings.xml`](#setting-up-the-emotibit-files) to match.
-4. Download [EmotiBeats.sonicpi](https://github.com/EmotiBit/EmotiBit_Accessory_Apps/blob/EmotiBeats/Sonic_Pi_Examples/EmotiBeats.sonicpi) and open it in Sonic Pi by going to > Live > Load Set 
+4. Download [EmotiBeats.sonicpi](https://github.com/EmotiBit/EmotiBit_Accessory_Apps/blob/EmotiBeats/Sonic_Pi_Examples/EmotiBeats) and open it in Sonic Pi by going to > Live > Load Set 
 5. Run [EmotiBit Oscilloscope](https://github.com/EmotiBit/EmotiBit_Docs/blob/master/EmotiBitOscilloscope_reference_manual.md) 
 6. Tick `OSC` from the `Output List` dropdown on the right side once data is streaming
 7. The biometric soundscape will play once the EmotiBit is on. Orient the EmotiBit in one of the 2 orientations below before putting it on the index finger of your right hand such that the electrodes are touching the pads of your index finger.
