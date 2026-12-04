@@ -21,7 +21,7 @@ Three Processing Scripts to read EmotiBit data from an OSC stream and visualize 
 2) Install [Dependencies](#dependencies) (above)
 3) Download [EmotiBit_OSC_StylizedOscilloscope_EDA.pde](https://github.com/EmotiBit/EmotiBit_Accessory_Apps/blob/feature/fullscreen-and-window-scaling-Processing-Script/Processing_Examples/EmotiBit_OSC_StylizedOscilloscope_Example/EmotiBit_OSC_Stylized_Oscilloscope_EDA, [EmotiBit_OSC_StylizedOscilloscope_PPG_and_Heartbeat.pde](https://github.com/EmotiBit/EmotiBit_Accessory_Apps/blob/feature/fullscreen-and-window-scaling-Processing-Script/Processing_Examples/EmotiBit_OSC_StylizedOscilloscope_Example/EmotiBit_OSC_Stylized_Oscilloscope_PPG_and_Heartbeat), and/or [EmotiBit_OSC_StylizedOscilloscope.pde](https://github.com/EmotiBit/EmotiBit_Accessory_Apps/blob/feature/fullscreen-and-window-scaling-Processing-Script/Processing_Examples/EmotiBit_OSC_StylizedOscilloscope_Example/EmotiBit_OSC_Stylized_Oscilloscope) from the [EmotiBit_OSC_StylizedOscilloscope_Example](./) as separate folders!
 > [!WARNING]
-> The Processing code must be run as independent sketches in separate windows. 
+> The Processing code must be run as independent sketches in separate Processing windows. 
 
 > [!TIP] 
 > Optionally adjust the display variables in the Processing Script to change how the signal is viewed
