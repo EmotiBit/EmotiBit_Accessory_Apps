@@ -138,8 +138,8 @@ EmotiBeats extracts a derivative biometric data stream known as beat intervals, 
 | :---: | :---: |
 | <img src="./assets/EmotiBit Upright.jpeg"> | <img src="./assets/EmotiBit Upside Down.jpeg"> |
 
-    Proper EmotiBit Orientation on Finger
-    <img src = "./assets/EmotiBit on Finger.jpeg">
+Proper EmotiBit Orientation on Finger:
+<img src = "./assets/EmotiBit on Finger.jpeg">
 
 8. Run the Sonic Pi set by clicking the "run" button on the top left corner of the screen and listen to your biometric data!
 
