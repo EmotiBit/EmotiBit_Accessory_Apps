@@ -120,7 +120,7 @@ EmotiBeats extracts a derivative biometric data stream known as beat intervals, 
 </details>
 
 ## Setting up Sonic Pi and Playing EmotiBeats:
-1. Please download the appropriate version of [Sonic Pi] (https://sonic-pi.net/index.html#get-sonic-pi) for your operating system.
+1. Please download the appropriate version of [Sonic Pi](https://sonic-pi.net/index.html#get-sonic-pi) for your operating system.
 
 > [!NOTE]
 > This software will not operate on the web version
@@ -130,18 +130,18 @@ EmotiBeats extracts a derivative biometric data stream known as beat intervals, 
 2. In the `Prefs` tab on the rightmost side of the software, go to `IO` and ensure `Allow incoming OSC` is ticked
 3. Ensure the `Incoming OSC Port` is `4560`. If not `4560`, change the port number in [`oscOutputSettings.xml`](#setting-up-the-emotibit-files) to match.
 4. Download [EmotiBeats.sonicpi](https://github.com/EmotiBit/EmotiBit_Accessory_Apps/blob/EmotiBeats/Sonic_Pi_Examples/EmotiBeats) and open it in Sonic Pi by going to > Live > Load Set or copying the Raw code into the coding environment. 
-5. Run the Sonic Pi set by clicking the triangluar run button on the top left corner of the screen.
-6. Run [EmotiBit Oscilloscope](https://github.com/EmotiBit/EmotiBit_Docs/blob/master/EmotiBitOscilloscope_reference_manual.md) 
-7. Tick `OSC` from the `Output List` dropdown on the right side of the EmotiBit Oscilloscope once data is streaming
-8. The biometric soundscape will play once the EmotiBit is on. Orient the EmotiBit in one of the 2 orientations below before putting it on the index finger of your right hand such that the electrodes are touching the pads of your index finger.
-9. Listen to (some) of your biometric data!
+5. Run [EmotiBit Oscilloscope](https://github.com/EmotiBit/EmotiBit_Docs/blob/master/EmotiBitOscilloscope_reference_manual.md) 
+6. Tick `OSC` from the `Output List` dropdown on the right side of the EmotiBit Oscilloscope once data is streaming
+7. The biometric soundscape will play once the EmotiBit is on. Orient the EmotiBit such that the EmotiBit is facing down at an angle (look at `Starting Orientations` below)
+8. Put the EmotiBit it on any of the 4 fingers on your **right** hand (preferably the index finger) such that the electrodes are touching the pads of your index finger.
+9. Run the Sonic Pi set by clicking the triangluar run button on the top left corner of the screen, and listen to your biometric data!
+10. Convert other biometric signals into music!
 
-| Upright | Upside Down | 
+| Side 1 | Side 2 | 
 | :---: | :---: |
 | <img src="./assets/EmotiBit Upright.jpeg"> | <img src="./assets/EmotiBit Upside Down.jpeg"> |
 
 **Proper EmotiBit Orientation on Finger:**
-
 <img src = "./assets/EmotiBit on Finger.jpeg" width = 50%>
 
 > [!WARNING]
