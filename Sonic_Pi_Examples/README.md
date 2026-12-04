@@ -17,7 +17,7 @@ EmotiBeats extracts a derivative biometric data stream known as beat intervals, 
 1. Toggle the dropdown near the bottom of the searchbar to view “All Files”
 2. Open the following in Notepad by going to EmotiBit > EmotiBit Oscilloscope > data and make the following edits, make sure to save after each edit by going to File > Save
 
-* **Files to Edit**
+**Files to Edit**
 > [!TIP]
 > Find the following code from the respective files in your Notepad and add/edit the lines that are highlighted green (removing the "+").
 
@@ -138,8 +138,9 @@ EmotiBeats extracts a derivative biometric data stream known as beat intervals, 
 | :---: | :---: |
 | <img src="./assets/EmotiBit Upright.jpeg"> | <img src="./assets/EmotiBit Upside Down.jpeg"> |
 
-Proper EmotiBit Orientation on Finger:
-<img src = "./assets/EmotiBit on Finger.jpeg">
+**Proper EmotiBit Orientation on Finger:**
+
+<img src = "./assets/EmotiBit on Finger.jpeg" width = 50%>
 
 8. Run the Sonic Pi set by clicking the "run" button on the top left corner of the screen and listen to your biometric data!
 
