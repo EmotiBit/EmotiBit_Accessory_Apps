@@ -4,7 +4,7 @@ The EmotiBit is open-source hardware that democratizes biometric data by giving 
 2) A base harmony with an amplitude controlled by acceleration data
 3) Harmonious chimes synced with EDA spikes that have an amplitude based off SCR:AMP data, and attack and release based off SCR:RIS data
 
-Hear: [EmotiBeats Sample](EmotiBit/EmotiBit_Accessory_Apps/Sonic_Pi_Examples/assets/EmotiBeats Sample.mp4) to hear what your data could sound like.
+Hear: [EmotiBeats Sample](https://github.com/EmotiBit/EmotiBit_Accessory_Apps/blob/EmotiBeats/Sonic_Pi_Examples/assets/EmotiBeats%20Sample.mp4) to hear what your data could sound like.
 
 # Setup
 Use of the EmotiBeats software assumes all EmotiBit software is up-to-date and the user is able to visualize their data through the EmotiBit oscilloscope. If unable to see data, please follow all Setup Steps (and troubleshooting) in EmotiBit (https://github.com/EmotiBit/EmotiBit_Docs/blob/master/Getting_Started.md)
