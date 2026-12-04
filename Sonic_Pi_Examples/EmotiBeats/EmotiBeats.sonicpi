@@ -99,14 +99,14 @@ accZSign = readEmotiBitSignal("ACC:Z") <=> 0
 
 acc_amp = 0.0
 
-#acc_controller produces a harmonious drone using the hollow synt - the amplitude of the sound changes as the user rotates their RIGHT hand
+#ACC_controller produces a harmonious drone using the hollow synt - the amplitude of the sound changes as the user rotates their RIGHT hand
 with_fx :reverb, room: 0.85, mix: 0.6 do
   
   synthPPG_IR = synth :hollow, note: :c3, release: 999999, amp: 0.0, amp_slide: 0.1
   synthHarmony = synth :hollow, note: :g3, release: 999999, amp: 0.0, amp_slide: 0.8
   synthRelax = synth :hollow, note: :b3, release: 999999, amp: 0.0, amp_slide: 1.2, pan: 0.3
   
-  live_loop :acc_controller do
+  live_loop :ACC_controller do
     # Collect Values from EmotiBit
     accX.append(readEmotiBitSignal("ACC:X"))
     accZ.append(readEmotiBitSignal("ACC:Z"))
