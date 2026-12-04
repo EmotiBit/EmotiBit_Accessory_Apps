@@ -34,63 +34,21 @@ end
 
 #----------Music Generation---------#
 
-# Lines 38 to 51 set the beat interval length for to determine how long the heart beat sound will be - Initialization, no music will play until 10 heartbeat intervals within 1000ms are read.
-bi = Array.new
-set :avgBILength, 0
-i = 0
-while bi.length < 10
-  bi.append(readEmotiBitSignal("BI"))
-  if (bi[-1] > 1000)
-    bi.pop
-  end
-  i += 1
-end
-
-set :initializing, false # Stops the clock
-set :avgBILength, bi.sum/bi.length #ms
-set :current_bpm, 60
-
-# Controls tempo of the song
-hr = Array.new
-live_loop :HR_controller do
-  hr.append(readEmotiBitSignal("HR")) # Read HR data from EmotiBit
-  puts get(:current_bpm)
-  # Once 20 beat intervals are recorded, the tempo switches
-  if hr.length >= 20
-    # Calculate the average tempo
-    newTempo = hr.sum / hr.length
-    
-    # Update the global BPM variable and apply it globally
-    newTempo = newTempo.round * 1.5
-    set :current_bpm, newTempo
-    
-    # Clear array to start collecting the next 20 beats
-    hr.clear
-  end
-end
-
-# 0.3 seconds (300 ms) between Lubb and Dubb
-lubb_dubb_seconds = 0.3
-# BI_controller produces a constant lubb-dubb sound - 1 lubb dubb in the music is 2 lubb dubbs in real life
+lubb_dubbDuration = 0.3 #ms - average duration between lubb and dubb of heart
+beatTime = 0.0
 live_loop :BI_controller do
-  # Keep your dynamic BPM synced with the rest of your Sonic Pi loops
-  use_bpm get(:current_bpm)
-  
-  # Convert EmotiBit BI from milliseconds to seconds (fallback to 1.0s if nil)
-  total_beat_seconds = ((get(:avgBILength) || 1000.0) / 1000.0)
-  
-  # Keep the lubb-dubb gap from exceeding 40% of the total beat at fast heart rates
-  systole_seconds = [lubb_dubb_seconds, total_beat_seconds * 0.4].min
-  diastole_seconds = total_beat_seconds - systole_seconds
+  # Reads BI interval from EmotiBit
+  prevBeatTime = beatTime
+  beatTime = readEmotiBitSignal("BI")
   
   with_fx :lpf, cutoff: 75 do
-    # First sound ("Lubb") - rt() converts real seconds into current BPM beats
-    sample :bd_klub, amp: 0.3, rate: 0.9, pan: -1
-    sleep rt(systole_seconds)
+    # First beat ("Lubb")
+    sample :bd_klub, amp: 0.12, rate: 0.9, pan: -1
+    sleep lubb_dubbDuration
     
-    # Second sound ("Dubb")
-    sample :bd_boom, amp: 0.15, rate: 0.85, pan: 1
-    sleep rt(diastole_seconds)
+    # Second beat ("Dubb")
+    sample :bd_boom, amp: 0.1, rate: 0.85, pan: 1
+    sleep beatTime/2000.0 - lubb_dubbDuration # Remaining time to complete 1 full beat
   end
 end
 
